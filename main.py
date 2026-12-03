@@ -100,7 +100,7 @@ def main() -> None:
 
     log(f"Loading model '{model_name}' ...")
     t_load = time.monotonic()
-    model = WhisperModel(model_name, compute_type="auto", cpu_threads=0)
+    model = WhisperModel(model_name, compute_type="int8", cpu_threads=6)
     pipeline = BatchedInferencePipeline(model=model)
     log(f"Model loaded in {time.monotonic() - t_load:.1f}s")
 
@@ -111,6 +111,8 @@ def main() -> None:
         beam_size=beam_size,
         vad_filter=True,
         log_progress=True,
+        batch_size=16,
+        condition_on_previous_text=False,
     )
 
     duration = info.duration
